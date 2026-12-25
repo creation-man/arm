@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Generated from urdf/arm_urdf_6_gripper.urdf by scripts/urdf_to_mjcf.py. -->
+<mujoco model="arm_urdf_6_gripper">
+  <compiler angle="radian" meshdir="meshes_visual/" />
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="base_link.STL" smoothnormal="true" />
+    <mesh name="j1_link" content_type="model/stl" file="j1_link.STL" smoothnormal="true" />
+    <mesh name="j2_link" content_type="model/stl" file="j2_link.STL" smoothnormal="true" />
+    <mesh name="j3_link" content_type="model/stl" file="j3_link.STL" smoothnormal="true" />
+    <mesh name="j4_link" content_type="model/stl" file="j4_link.STL" smoothnormal="true" />
+    <mesh name="j5_link" content_type="model/stl" file="j5_link.STL" smoothnormal="true" />
+    <mesh name="j6_jlink" content_type="model/stl" file="j6_jlink.STL" smoothnormal="true" />
+    <mesh name="gripper_crank_link" content_type="model/stl" file="gripper_crank_link.STL" smoothnormal="true" />
+    <mesh name="gripper_right_jaw_link" content_type="model/stl" file="gripper_right_jaw_link.STL" smoothnormal="true" />
+    <mesh name="gripper_left_jaw_link" content_type="model/stl" file="gripper_left_jaw_link.STL" smoothnormal="true" />
+    <mesh name="gripper_right_rod_link" content_type="model/stl" file="gripper_right_rod_link.STL" smoothnormal="true" />
+    <mesh name="gripper_left_rod_link" content_type="model/stl" file="gripper_left_rod_link.STL" smoothnormal="true" />
+  </asset>
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" contype="2" conaffinity="1" />
+    <light castshadow="false" pos="1 -1 2.5" dir="-0.348155 0.348155 -0.870388" type="directional" diffuse="0.65 0.65 0.65" ambient="0.16 0.16 0.16" specular="0.10 0.10 0.10" />
+    <light castshadow="false" pos="-1.5 1 1.5" dir="0.408248 -0.408248 -0.816497" type="directional" diffuse="0.65 0.65 0.65" ambient="0.16 0.16 0.16" specular="0.10 0.10 0.10" />
+    <body name="base_link">
+      <inertial pos="0.000735682133745 1.59906842273e-05 0.0143384675263" mass="1.99490214383" fullinertia="0.0170713722106 0.0274584730313 0.0424796805247 -4.91169537797e-07 -7.40443441135e-05 -5.92950224751e-06" />
+      <geom type="mesh" rgba="0.72 0.76 0.80 1" mesh="base_link" />
+      <body name="j1_link" pos="0.01175 0 0.1" quat="1 0 0 0">
+        <inertial pos="2.0687603077e-05 -0.00640148403099 0.0478388482926" mass="0.197807930646" fullinertia="0.000315773720295 0.000327141317919 0.000229522736085 -8.8189888869e-08 -9.34125918482e-08 2.64765783532e-05" />
+        <joint name="j1" range="-3.14 3.14" actuatorfrcrange="-12 12" damping="1.5" />
+        <geom type="mesh" rgba="0.85 0.15 0.15 1" mesh="j1_link" />
+        <body name="j2_link" pos="0 0.023 0.0705" quat="0.707106781187 -0.707106781187 0 0">
+          <inertial pos="1.91489159104e-05 -0.089169114622 -0.00784463820506" mass="0.457126955216" fullinertia="0.00295880488095 0.000349597951887 0.00286597266223 1.58251238063e-07 7.62789733165e-09 0.000111850498674" />
+          <joint name="j2" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-12 12" damping="1.5" />
+          <geom type="mesh" rgba="0.15 0.8 0.15 1" mesh="j2_link" />
+          <body name="j3_link" pos="0 -0.16 -0.0386" quat="0 1 0 0">
+            <inertial pos="4.79667466252e-06 0.120903499759 0.0276740024389" mass="0.349874882215" fullinertia="0.00156958428929 0.000235543624808 0.00154471767042 -4.2043193434e-07 -2.13556238515e-07 -0.000177572329251" />
+            <joint name="j3" range="-3.14 3.14" actuatorfrcrange="-12 12" damping="1.5" />
+            <geom type="mesh" rgba="0.15 0.25 0.85 1" mesh="j3_link" />
+            <body name="j4_link" pos="0 0.160000002587 0.0042" quat="1 0 0 0">
+              <inertial pos="3.48454459782e-05 0.00265698516917 -0.0486027212403" mass="0.264586630154" fullinertia="0.000232718510752 0.000233074203898 0.000193588771245 5.98185072901e-08 2.09953084787e-08 1.7017964913e-06" />
+              <joint name="j4" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-5 5" damping="1.5" />
+              <geom type="mesh" rgba="1.0 0.5 0.0 1" mesh="j4_link" />
+              <body name="j5_link" pos="-1.8086e-05 0.0355 -0.0525" quat="0.707105459583 -0.707108056931 -0.000180072141671 0.00018007148023">
+                <inertial pos="-5.69973855144e-06 -0.00340266720722 0.0660346663222" mass="0.297768991401" fullinertia="0.000691642607791 0.000642521743543 0.000250896169256 -5.6222326398e-07 1.41664283736e-06 -7.18428272762e-05" />
+                <joint name="j5" range="-3.14 3.14" actuatorfrcrange="-5 5" damping="1.5" />
+                <geom type="mesh" rgba="0.7 0.2 0.85 1" mesh="j5_link" />
+                <body name="j6_jlink" pos="0 -0.0445 0.0618" quat="0.707105459583 0.707108056931 0.00018007148023 -0.000180072141671">
+                  <inertial pos="-3.76911350704e-05 -0.000119739114905 0.0387257766061" mass="0.111012391024" fullinertia="7.38093275287e-05 0.000146829481525 0.000102295112749 1.5191195358e-07 -6.71431264799e-08 -1.46065623932e-07" />
+                  <joint name="j6" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-1 1" damping="1.5" />
+                  <geom type="mesh" rgba="0.1 0.8 0.85 1" mesh="j6_jlink" />
+                  <body name="gripper_right_jaw_link" pos="0.0448938275643 0 0" quat="1 0 0 0">
+                    <inertial pos="-0.00815486645844 -0.003660023586 0.0943189649633" mass="0.0234507357504" fullinertia="1.09691991339e-05 8.92582491394e-06 5.34106085796e-06 3.46602541242e-07 2.40048807444e-06 -1.19944609648e-06" />
+                    <joint name="gripper_slide" type="slide" axis="1 0 0" range="-0.0216435 0.02" actuatorfrcrange="-10 10" damping="0.5" />
+                    <geom type="mesh" rgba="0.95 0.85 0.1 1" mesh="gripper_right_jaw_link" />
+                    <body name="gripper_right_rod_link" pos="0 -0.02025 0.0689000036086" quat="1 0 0 0">
+                      <inertial pos="-0.0182990315432 -0.00816823414273 0.000499994806596" mass="0.00221320650684" fullinertia="1.05201209988e-07 3.66146355463e-07 4.61951272975e-07 -1.45471016331e-07 -1.59451260622e-09 -7.11753581143e-10" />
+                      <joint name="gripper_right_rod" range="-2 2" actuatorfrcrange="-1 1" damping="0" />
+                      <geom type="mesh" rgba="0.95 0.85 0.1 1" mesh="gripper_right_rod_link" />
+                    </body>
+                  </body>
+                  <body name="gripper_left_jaw_link" pos="-0.0448938275643 0 0" quat="1 0 0 0">
+                    <inertial pos="0.00815486939779 0.00366004139133 0.0943189630298" mass="0.023450712478" fullinertia="1.09691851781e-05 8.92581862674e-06 5.34104941425e-06 3.46602853286e-07 -2.40048598579e-06 1.19944791608e-06" />
+                    <joint name="gripper_left_slide" type="slide" axis="-1 0 0" range="-0.0216435 0.02" actuatorfrcrange="-10 10" damping="0.5" />
+                    <geom type="mesh" rgba="0.95 0.85 0.1 1" mesh="gripper_left_jaw_link" />
+                    <body name="gripper_left_rod_link" pos="0 0.02025 0.0689000036086" quat="1 0 0 0">
+                      <inertial pos="0.0182990351281 0.00816823702588 0.000499994741116" mass="0.00221320822408" fullinertia="1.05201714767e-07 3.6614655118e-07 4.6195196629e-07 -1.45471509818e-07 1.59451535966e-09 7.1176168561e-10" />
+                      <joint name="gripper_left_rod" range="-2 2" actuatorfrcrange="-1 1" damping="0" />
+                      <geom type="mesh" rgba="0.95 0.85 0.1 1" mesh="gripper_left_rod_link" />
+                    </body>
+                  </body>
+                  <body name="gripper_crank_link" pos="0 0 0.0689000036086" quat="1 0 0 0">
+                    <inertial pos="-1.25882794857e-08 -1.60901218474e-07 -0.00571937681388" mass="0.00988518687489" fullinertia="6.14136778456e-06 7.94587256683e-07 6.5728056216e-06 1.29158924263e-06 1.42859644251e-14 -5.0046643612e-12" />
+                    <joint name="gripper_crank" range="-2 2" actuatorfrcrange="-1 1" damping="0" />
+                    <geom type="mesh" rgba="0.95 0.85 0.1 1" mesh="gripper_crank_link" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="gripper_left_slide" joint2="gripper_slide" solref="0.002 1" solimp="0.99 0.999 0.001 0.5 2" />
+    <joint joint1="gripper_left_rod" joint2="gripper_right_rod" solref="0.002 1" solimp="0.99 0.999 0.001 0.5 2" />
+    <joint name="gripper_crank" joint1="gripper_crank" joint2="gripper_slide" polycoef="-3.19226e-06 24.7361 -44.0496 5422.03 16703.3" solref="0.002 1" solimp="0.99 0.999 0.001 0.5 2" />
+    <joint name="gripper_right_rod" joint1="gripper_right_rod" joint2="gripper_slide" polycoef="-5.38435e-05 -5.65741 -288.235 1058.86 -113053" solref="0.002 1" solimp="0.99 0.999 0.001 0.5 2" />
+  </equality>
+  <actuator>
+    <general name="j1_act" joint="j1" ctrlrange="-3.14 3.14" ctrllimited="true" biastype="affine" gainprm="120" biasprm="0 -120 -2.4" forcerange="-12 12" forcelimited="true" />
+    <general name="j2_act" joint="j2" ctrlrange="-3.14 3.14" ctrllimited="true" biastype="affine" gainprm="200" biasprm="0 -200 -4" forcerange="-12 12" forcelimited="true" />
+    <general name="j3_act" joint="j3" ctrlrange="-3.14 3.14" ctrllimited="true" biastype="affine" gainprm="120" biasprm="0 -120 -2.4" forcerange="-12 12" forcelimited="true" />
+    <general name="j4_act" joint="j4" ctrlrange="-3.14 3.14" ctrllimited="true" biastype="affine" gainprm="80" biasprm="0 -80 -1.6" forcerange="-5 5" forcelimited="true" />
+    <general name="j5_act" joint="j5" ctrlrange="-3.14 3.14" ctrllimited="true" biastype="affine" gainprm="60" biasprm="0 -60 -1.2" forcerange="-5 5" forcelimited="true" />
+    <general name="j6_act" joint="j6" ctrlrange="-3.14 3.14" ctrllimited="true" biastype="affine" gainprm="40" biasprm="0 -40 -0.8" forcerange="-1 1" forcelimited="true" />
+    <general name="gripper_slide_act" joint="gripper_slide" ctrlrange="-0.0216435 0.02" ctrllimited="true" biastype="affine" gainprm="300" biasprm="0 -300 -6" forcerange="-10 10" forcelimited="true" />
+  </actuator>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <default>
+    <geom contype="1" conaffinity="2" />
+  </default>
+  <keyframe>
+    <key name="real_pose" qpos="1.726309 2.123766 -2.643636 -0.610344 -1.652041 -3.122791 0 0 0 0 0" />
+  </keyframe>
+</mujoco>

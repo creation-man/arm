@@ -1,0 +1,27 @@
+# 大然电机 ↔ URDF 关节映射表（dr_mirror / mujoco_live_mirror 使用）
+# 基准姿态：实物"笔直"（用户亲手在 manual_pose 中对准）。
+# 笔直模型角 j1=-9.0 j2=j3=j4=j5=j6=0；笔直电机读数 j1=87.651 j2=-1.028 j3=1.411
+# j4=-0.097 j5=5.666 j6=-3.018（ID0=5.040 为夹爪电机）。
+# offset_deg = 电机读数 - sign*模型角。
+# 2026-12-19 用户确认厂家已把物理笔直位设为电机零点，故 j2/j3/j4/j5 的 offset 改为 0
+# （旧值 -1.028/+1.411/-0.097/+5.666 仅作历史记录）。j1 多圈、j6 未动。
+# 注意：k2=1.68/k3=1.67 是在旧 offset 下拟合的，改后高力矩区约有 0.05~0.08Nm 系统偏差，
+# 若需严格一致应在新 offset 下重拟 k（j5 本来就要重新拟合，直接在新 offset 下做）。
+# sign: 1=电机与 URDF 同向，-1=反向（待手扳逐轴验证后确认）。
+dr_mirror:
+  port: /dev/serial/by-id/usb-Dr-Tech_DR-USB_CAN_87949F8F174B-if00
+  baudrate: 115200
+  rate_hz: 15.0
+  timeout_s: 0.1
+  angle_unit: deg
+  joints:
+  - {name: j1, id: 1, sign: 1.0, offset_deg: 362.651}
+  - {name: j2, id: 2, sign: -1.0, offset_deg: 0.0}
+  - {name: j3, id: 3, sign: 1.0, offset_deg: 0.0}
+  - {name: j4, id: 4, sign: 1.0, offset_deg: 0.0}
+  - {name: j5, id: 5, sign: 1.0, offset_deg: 0.0}
+  - {name: j6, id: 6, sign: -1.0, offset_deg: -3.018}
+  # 夹爪电机 node7：闭合 -1.013°，全开 +77.972°（2026-12-01 实测）。
+  # travel = travel_lower + scale*(angle-offset)，单位米，限幅 [travel_lower, travel_upper]。
+  gripper: {id: 7, offset_deg: -1.012915, scale: 0.0005272307360522665,
+            travel_lower: -0.0216435, travel_upper: 0.02}

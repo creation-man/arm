@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="arm_urdf_6_gripper_scene">
+  <include file="arm_urdf_6_gripper_model.xml"/>
+</mujoco>

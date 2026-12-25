@@ -1,0 +1,6 @@
+mujoco
+numpy
+pyserial
+PyYAML
+scipy
+matplotlib
